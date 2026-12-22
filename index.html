@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maya Kato</title>
+  <style>
+    /* Practice edit 1 — change the button color and refresh the browser. */
+    :root {
+      --accent: #ffda50;
+      --paper: #fffdf6;
+      --ink: #1c1b20;
+      --mint: #92e0bc;
+      --orange: #ff6845;
+    }
+    * { box-sizing: border-box }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 "Segoe UI", system-ui, sans-serif }
+    main, header, footer { width: min(1140px, 87%); margin: auto }
+    a { color: inherit; text-decoration: none }
+    a, button { -webkit-tap-highlight-color: transparent }
+    button { color: inherit; font: inherit; cursor: pointer }
+    a:focus-visible, button:focus-visible { outline: 3px solid #7b44c4; outline-offset: 5px }
+    h1,h2,h3,p { margin: 0 }
+    h1,h2,h3,.logo { font-family: "Segoe UI", system-ui, sans-serif; letter-spacing: -.055em; line-height: 1.1; font-weight: 800 }
+    header, nav, .logo, .button, footer, .caption, .section-title { display: flex; align-items: center }
+    header,footer,.caption { justify-content: space-between }
+    header { height: 94px; border-bottom: 1.5px solid var(--ink) }
+    .logo { gap: 10px; font-size: 30px }
+    .logo svg { width: 39px }
+    nav { gap: clamp(22px, 3.6vw, 52px); font-weight: 600; font-size: 16px }
+    nav a:hover,.link:hover,footer a:hover { text-decoration: underline; text-underline-offset: 6px }
+    .button { display: inline-flex; gap: 18px; border: 2px solid; border-radius: 99px; padding: 13px 25px; background: var(--accent); font-weight: 700; box-shadow: 3px 4px var(--ink); transition: transform .18s,box-shadow .18s }
+    .button:hover { transform: translate(-2px,-2px); box-shadow: 5px 6px var(--ink) }
+    .button svg { width: 20px; height: 20px }
+    nav .button { box-shadow: none; background: transparent; padding: 9px 20px; gap: 10px }
+    nav .button:hover { background: var(--accent); text-decoration: none; box-shadow: 2px 3px var(--ink) }
+    .intro { display:grid; grid-template-columns: 1.06fr 1fr; align-items:center; padding: clamp(34px,4vw,60px) 0 clamp(45px,5vw,73px); gap: 1% }
+    .status { display:flex; gap: 11px; align-items:center; font-size:15px; font-weight:600 }
+    .status::before { content:""; width:10px; height:10px; background:#35b579; border-radius:50%; box-shadow:0 0 0 5px #dff5e7; margin-left:5px }
+    h1 { font-size:clamp(48px,6.9vw,91px); margin:17px 0 26px; letter-spacing:-.068em }
+    .intro p { max-width:490px; font-size:clamp(18px,1.58vw,22px); line-height:1.55; color:#444347; letter-spacing:-.02em }
+    strong { color:var(--ink) }
+    .intro .button { margin-top:32px }
+    .portrait { width:100%; display:block }
+    .section-title { gap:15px; margin-bottom:29px }
+    h2 { font-size:clamp(34px,3.5vw,46px) }
+    .section-title svg { width:37px }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:25px }
+    .project { display:block; border:0; padding:0; background:none; text-align:left; min-width:0 }
+    .art { display:block; width:100%; border:2px solid; border-radius:20px; overflow:hidden; transition:transform .2s,box-shadow .2s }
+    .project:hover .art { transform:translateY(-5px); box-shadow:4px 5px var(--ink) }
+    .caption { margin:18px 2px 5px; font-weight:750; font-size:23px; letter-spacing:-.035em }
+    .caption svg { width:23px }
+    small { color:#525159; font-size:16px }
+    #about { margin-block:85px; display:grid; grid-template-columns:1fr 2fr; gap:25px; border-top:1.5px solid; padding-top:55px }
+    #about p { max-width:630px; font-size:20px }
+    #contact { background:var(--mint); border:2px solid; border-radius:22px; padding:clamp(26px,5vw,65px); text-align:center }
+    #contact p { margin:15px 0 24px }
+    #contact .button { background:var(--paper) }
+    footer { padding:32px 0; font-size:15px; font-weight:600 }
+    dialog { width:min(92%,530px); color:var(--ink); background:var(--paper); border:2px solid; border-radius:20px; padding:30px; box-shadow:6px 6px var(--ink) }
+    dialog::backdrop { background:#17141e88 }
+    dialog h2 { font-size:34px; margin:18px 0 }
+    dialog p { margin:14px 0 }
+    dialog button { border:2px solid; border-radius:20px; padding:4px 16px; font-weight:700; background:var(--accent) }
+    dialog form { text-align:right }
+    @media(max-width:800px) {
+      main,header,footer { width:90% }
+      header { height:76px }
+      .logo { font-size:25px; gap:6px }
+      .logo svg { width:32px }
+      nav { gap:19px; font-size:15px }
+      .cards { gap:16px }
+      .intro { grid-template-columns:1fr 1fr }
+      .intro p { font-size:17px }
+      h1 { margin:14px 0 20px }
+      .caption { font-size:20px }
+    }
+    @media(max-width:680px) {
+      nav .button { padding:6px 11px; gap:4px }
+      nav { gap:14px; font-size:14px }
+      nav .button svg { width:15px }
+      .intro { grid-template-columns:1fr; gap:28px; padding:44px 0 }
+      h1 { font-size:clamp(42px,11.5vw,68px) }
+      .intro p { font-size:18px }
+      .intro .button { margin-top:23px; padding:10px 20px }
+      .portrait { width:min(100%,420px); margin:auto }
+      .cards,#about { grid-template-columns:1fr; gap:34px }
+      #about { margin:50px 0; padding-top:35px; gap:15px }
+      #about p { font-size:18px }
+      .section-title { margin-bottom:22px }
+      .caption { margin-top:12px }
+      #contact .button { font-size:15px; padding:10px 16px; gap:6px }
+    }
+    @media(max-width:370px) { .logo svg,nav .button svg {display:none} }
+    @media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto} * {transition:none!important} }
+  </style>
+</head>
+<body id="top">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="star" viewBox="0 0 60 60"><path d="M30 3Q33 27 57 30Q33 33 30 57Q27 33 3 30Q27 27 30 3Z" stroke="#1c1b20" stroke-width="3" stroke-linejoin="round"/></symbol>
+  </svg>
+  <header>
+    <a class="logo" href="#top" aria-label="Maya home">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 9C33-7 46 6 38 16C54 15 48 35 37 31C48 45 28 51 24 39C17 54 1 43 11 31C-5 36-4 14 10 16C2 3 21-4 24 9Z" fill="var(--orange)" stroke="#1c1b20" stroke-width="2.6"/>
+        <circle cx="24" cy="24" r="8" fill="var(--accent)" stroke="#1c1b20" stroke-width="2.6"/>
+      </svg>Maya.
+    </a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="button">Contact <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <div class="status">Available for work</div>
+        <!-- Practice edit 2 — replace Maya with your name. -->
+        <h1>Hi, I’m Maya<span style="color:var(--orange)">.</span></h1>
+        <p>I’m a <strong>front-end developer</strong> based in Kampala, Uganda. I build websites and apps that are easy to use.</p>
+        <a href="#work" class="button">View my work
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V21M4 13L12 21L20 13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <!-- Original inline illustration. No external images needed. -->
+      <svg class="portrait" viewBox="0 0 560 465" role="img" aria-label="Maya in orange headphones working on her laptop">
+        <g stroke="#1c1b20" stroke-linejoin="round" stroke-linecap="round" stroke-width="5">
+          <path fill="var(--mint)" stroke="none" d="M110 414C19 304 73 160 182 90S405 50 473 135Q600 297 448 414Z"/>
+          <g fill="#1c1b20">
+            <path d="M253 124C198 73 229 10 277 21Q312-14 345 24C406 21 408 102 368 127Z"/>
+            <path d="M203 203C154 108 271 41 367 91Q462 116 437 231C489 294 426 351 363 335L214 308C139 299 157 225 203 203Z"/>
+          </g>
+          <path d="M264 83Q316 53 362 91" stroke="var(--accent)" stroke-width="13" fill="none"/>
+          <path d="M202 206C180 27 438 29 431 211" fill="none" stroke="var(--ink)" stroke-width="22"/>
+          <path d="M202 206C180 27 438 29 431 211" fill="none" stroke="var(--mint)" stroke-width="12"/>
+          <rect x="180" y="181" width="56" height="87" rx="25" fill="var(--orange)"/>
+          <path d="M174 417Q160 326 253 310L334 298Q461 308 475 417Z" fill="var(--accent)"/>
+          <path d="M273 280L274 313C265 353 356 348 346 305L343 246Z" fill="#b96440"/>
+          <path d="M267 115C205 157 194 284 277 301Q374 322 395 202C342 213 318 152 308 141Q288 157 254 154Z" fill="#ce8053"/>
+          <path d="M215 166Q223 104 290 110L352 147Q323 133 306 130Q268 178 215 166Z" fill="#1c1b20"/>
+          <g fill="#fffdf6" stroke-width="6">
+            <circle cx="241" cy="218" r="37"/><circle cx="334" cy="222" r="39"/>
+            <path d="M278 214Q287 207 295 216M374 223L401 218" fill="none"/>
+          </g>
+          <g fill="#1c1b20" stroke="none">
+            <ellipse cx="235" cy="225" rx="10" ry="13"/><ellipse cx="326" cy="229" rx="10" ry="13"/>
+          </g>
+          <path d="M226 173Q237 166 249 172M323 169Q337 164 349 175" fill="none" stroke-width="7"/>
+          <path d="M281 234Q264 246 283 250M276 271Q298 284 311 263" fill="none" stroke-width="4.5"/>
+          <path d="M324 269l12-3M239 263l11 3" stroke="#ae4d32" stroke-width="5"/>
+          <rect x="383" y="187" width="62" height="91" rx="28" fill="var(--orange)" transform="rotate(10 414 232)"/>
+          <path d="M418 205Q435 207 425 239" fill="none" stroke="#ffb394" stroke-width="5"/>
+          <path d="M397 377L413 411M238 334Q287 372 342 342" fill="none"/>
+          <path d="M94 289H298Q312 289 316 305L345 404H114L81 306Q77 289 94 289Z" fill="#39383f"/>
+          <path d="M96 302H293" stroke="#73727b" stroke-width="4"/>
+          <path d="M113 404H394Q397 424 375 424H130Q116 424 113 404Z" fill="#eeeae0"/>
+          <path d="M193 341l-13 12 19 11m21-30-8 36m19-29 18 11-13 12" fill="none" stroke="var(--mint)" stroke-width="7"/>
+          <path d="M45 424H517M85 442H133M412 442H477" fill="none" stroke-width="4"/>
+          <g transform="translate(86 105) rotate(-12)">
+            <rect x="-18" y="-17" width="101" height="74" rx="13" fill="var(--paper)" stroke-width="4"/>
+            <path d="M13 7L-1 20L13 33M38 1L27 38M52 7L66 20L52 33" fill="none" stroke-width="6"/>
+          </g>
+          <path d="M461 134l19-19m-11 37 28-10M445 122l7-24" fill="none"/>
+          <use href="#star" x="460" y="244" width="62" height="62" fill="#fffdf6"/>
+          <use href="#star" x="36" y="196" width="54" height="54" fill="var(--accent)"/>
+          <use href="#star" x="134" y="25" width="30" height="30" fill="var(--orange)"/>
+        </g>
+      </svg>
+    </section>
+    <section id="work">
+      <div class="section-title">
+        <h2>Selected work</h2>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 21L12 5M16 27L31 13M22 36L38 32" fill="none" stroke="var(--orange)" stroke-width="5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="cards">
+        <button class="project" data-project="0" aria-haspopup="dialog">
+          <svg class="art" viewBox="0 0 360 251" aria-hidden="true">
+            <rect width="360" height="251" fill="#cbb8fa"/>
+            <path d="M-25 166Q95-9 222 138T390 54" fill="none" stroke="#b7a1ef" stroke-width="40"/>
+            <g transform="rotate(-7 180 129)" stroke="#1c1b20" stroke-width="3">
+              <rect x="79" y="40" width="212" height="184" rx="14" fill="#1c1b20"/>
+              <rect x="73" y="34" width="212" height="184" rx="14" fill="#fffdf6"/>
+              <text x="94" y="75" stroke="none" font-size="26" font-weight="800">Today</text>
+              <path d="M247 62h18m-9-9v18" stroke-linecap="round"/>
+              <rect x="94" y="96" width="22" height="22" rx="6" fill="#92e0bc"/>
+              <path d="M98 106l5 6 10-12" fill="none"/>
+              <rect x="94" y="135" width="22" height="22" rx="6" fill="#ffda50"/>
+              <rect x="94" y="173" width="22" height="22" rx="6" fill="#ff9373"/>
+              <path d="M134 107h112m-112 39h79m-79 38h99" stroke-linecap="round" stroke-width="7"/>
+            </g>
+            <use href="#star" x="25" y="41" width="48" height="48" fill="#ffda50"/>
+            <use href="#star" x="274" y="159" width="60" height="60" fill="#fffdf6"/>
+          </svg>
+          <span class="caption">Daylist <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          <small>Daily task planner</small>
+        </button>
+        <button class="project" data-project="1" aria-haspopup="dialog">
+          <svg class="art" viewBox="0 0 360 251" aria-hidden="true">
+            <rect width="360" height="251" fill="#ffdb65"/>
+            <g stroke="#1c1b20" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <g transform="translate(204 112)">
+                <circle r="64" fill="#ff895b"/>
+                <path d="M0-82v-15M41-71l8-14M71-41l13-8M82 0h15M71 41l14 8M-41-71l-8-14M-71-41l-13-8M-82 0h-15" fill="none"/>
+                <path d="M-27-10v9M21-10v9M-16 14q14 19 29 0" fill="none" stroke-width="6"/>
+              </g>
+              <path d="M80 210C22 207 30 136 79 137C91 70 185 81 188 146C226 134 250 204 191 210Z" fill="#fffdf6"/>
+              <path d="M249 191h56m-71 16h51" fill="none"/>
+            </g>
+            <text x="79" y="185" font-size="22" font-weight="700">Kampala</text>
+          </svg>
+          <span class="caption">Sunpeek <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          <small>Local weather dashboard</small>
+        </button>
+        <button class="project" data-project="2" aria-haspopup="dialog">
+          <svg class="art" viewBox="0 0 360 251" aria-hidden="true">
+            <rect width="360" height="251" fill="#ffa78b"/>
+            <g transform="rotate(8 180 125)">
+              <circle cx="207" cy="122" r="103" fill="#1c1b20"/>
+              <g fill="none" stroke="#47424a" stroke-width="2">
+                <circle cx="207" cy="122" r="94"/><circle cx="207" cy="122" r="84"/><circle cx="207" cy="122" r="74"/><circle cx="207" cy="122" r="64"/>
+              </g>
+              <circle cx="207" cy="122" r="44" fill="#ffdb65"/><circle cx="207" cy="122" r="8" fill="#1c1b20"/>
+              <rect x="48" y="50" width="156" height="156" rx="5" fill="#92e0bc" stroke="#1c1b20" stroke-width="4"/>
+              <path d="M53 161l32-44 35 41 32-60 48 56v48H53Z" fill="#1c1b20"/>
+              <circle cx="112" cy="102" r="22" fill="#fffdf6" stroke="#1c1b20" stroke-width="3"/>
+              <text x="66" y="191" font-size="23" fill="white" font-weight="800" letter-spacing="2">VINYL</text>
+            </g>
+            <path d="M290 55V24l34 7v31" fill="none" stroke="#1c1b20" stroke-width="5"/>
+            <ellipse cx="283" cy="56" rx="10" ry="8"/><ellipse cx="317" cy="62" rx="10" ry="8"/>
+          </svg>
+          <span class="caption">On Repeat <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+          <small>Record collection app</small>
+        </button>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About me</h2>
+      <p>I’m Maya Kato, a developer and illustrator in Kampala. I use HTML, CSS and JavaScript to turn sketches into websites. Away from my keyboard, I’m usually hunting for a record to add to my collection.</p>
+    </section>
+    <section id="contact">
+      <h2>Let’s work together.</h2>
+      <p>Have a project in mind? Send me a note.</p>
+      <!-- Replace the sample email in both places before publishing. -->
+      <a class="button" href="mailto:maya@example.com">maya@example.com <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </section>
+  </main>
+  <footer><span>© Maya Kato</span><a href="#top">Back to top ↑</a></footer>
+
+  <dialog aria-labelledby="project-name">
+    <form method="dialog"><button>Close ×</button></form>
+    <h2 id="project-name"></h2>
+    <p id="story"></p>
+    <small id="tools"></small>
+  </dialog>
+  <script>
+    // Project details shown when someone selects a card.
+    const projects = [
+      {
+        name: "Daylist",
+        story: "A long list can make it hard to decide where to start. I designed Daylist around three priorities for today. You can reorder them and check them off with a keyboard. The list stays in your browser between visits.",
+        tools: "JavaScript · Local storage · Keyboard navigation"
+      },
+      {
+        name: "Sunpeek",
+        story: "Should I take an umbrella on the way home? Sunpeek puts the hourly chance of rain beside the temperature so commuters can check the forecast at a glance.",
+        tools: "HTML · CSS Grid · Weather API"
+      },
+      {
+        name: "On Repeat",
+        story: "I kept buying records I already owned. I designed a pocket catalogue with cover art, artist search and a wish list I can take to the record shop.",
+        tools: "JavaScript · CSS · Responsive design"
+      }
+    ];
+    const dialog = document.querySelector("dialog");
+    for (const button of document.querySelectorAll(".project")) {
+      button.onclick = () => {
+        const project = projects[button.dataset.project];
+        document.querySelector("#project-name").textContent = project.name;
+        document.querySelector("#story").textContent = project.story;
+        document.querySelector("#tools").textContent = project.tools;
+        dialog.showModal();
+      };
+    }
+  </script>
+</body>
+</html>
